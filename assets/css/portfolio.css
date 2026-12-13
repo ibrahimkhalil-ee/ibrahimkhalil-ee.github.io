@@ -123,9 +123,17 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .folio .publications .author,.folio .publications .periodical{font-size:14.5px;margin-top:5px;color:var(--mute)}
 .folio .publications .links .btn{color:var(--accent);border:1px solid var(--line);background:var(--card);border-radius:5px;padding:5px 13px;font-weight:600;font-size:12px;margin-top:10px}
 .folio .publications input{width:100%;padding:14px 16px;background:var(--card);border-radius:7px;border:1px solid var(--line);color:var(--body);font-size:16px}
-.publications pre{overflow:auto}
+.folio .publications .bibtex.hidden:not(.open){display:none}
+.folio .publications .bibtex pre,.folio .publications .bibtex code{white-space:pre-wrap;overflow-wrap:anywhere;overflow:visible}
+.folio .publications .bibtex figure,.folio .publications .bibtex pre,.folio .publications .bibtex code{background:var(--tint);color:var(--body)}
+.folio .publications .bibtex pre code span{color:var(--ink)}
+.folio .publications .bibtex pre code :is(.nc,.na,.nl){color:var(--accent);font-weight:600}
+.folio .publications .code-display-wrapper .copy:focus-visible{opacity:1}
+.folio .publications .links .btn{cursor:pointer}
+.folio .publications .links .btn:hover{text-decoration:underline}
 footer.sticky-bottom{background:var(--paper);color:var(--mute);margin:55px 0 0!important;padding:0;font-size:13px}
 footer.sticky-bottom .container{border-top:1px solid var(--line);padding:24px 0 30px}
+footer.sticky-bottom a,.folio p a,.folio li:not(.publications li) a:not(.btn){text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 footer.sticky-bottom a{color:var(--accent)}
 @media(max-width:1120px){
  .bar,.container[role=main],body .container[role=main],footer.sticky-bottom .container{width:calc(100% - 64px)}
