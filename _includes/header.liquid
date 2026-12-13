@@ -1,0 +1,18 @@
+<a href="#content" class="skip">Skip to content</a>
+<header class="mast">
+<nav class="bar" aria-label="Main navigation">
+  <a class="wordmark" href="{{ '/' | relative_url }}" aria-label="{{ site.first_name }} {{ site.last_name }} home"><img src="{{ '/assets/img/favicon.svg' | relative_url }}" alt="" width="36" height="36"></a>
+  <div id="navbarNav" class="links">
+    <a href="{{ '/' | relative_url }}" {% if page.url == '/' %}aria-current="page"{% endif %}>About</a>
+    {% assign nav_pages = site.pages | where: 'nav', true | sort: 'nav_order' %}
+    {% for item in nav_pages %}
+    <a href="{{ item.url | relative_url }}" {% if page.url == item.url %}aria-current="page"{% elsif item.url == '/projects/' and page.collection == 'projects' %}aria-current="location"{% endif %}>{{ item.title | escape }}</a>
+    {% endfor %}
+  </div>
+  <div class="utilities">
+    <button id="search-toggle" type="button" title="Search (Ctrl or ⌘ K)" aria-label="Open search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg></button>
+    <button id="light-toggle" type="button" title="Cycle system, light and dark themes" aria-label="Change color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+    <button type="button" class="menu collapsed" data-nav-toggle="navbarNav" aria-label="Toggle navigation" aria-controls="navbarNav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+</nav>
+</header>

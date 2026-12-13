@@ -1,0 +1,8 @@
+{% assign s = site.data.socials %}
+<div class="channels">
+<a href="mailto:{{ s.email }}"><i class="fa-regular fa-envelope" aria-hidden="true"></i>Email</a>
+<a href="https://github.com/{{ s.github_username }}"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a>
+<a href="https://www.linkedin.com/in/{{ s.linkedin_username }}"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a>
+<a href="https://scholar.google.com/citations?user={{ s.scholar_userid }}"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>Google Scholar</a>
+<a href="https://orcid.org/{{ s.orcid_id }}"><i class="fa-brands fa-orcid" aria-hidden="true"></i>ORCID</a>
+</div>

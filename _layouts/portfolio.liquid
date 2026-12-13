@@ -1,0 +1,25 @@
+---
+layout: default
+---
+<div id="content" class="folio {% if page.portfolio_home %}home{% elsif page.collection == 'projects' %}case{% else %}inside{% endif %}" tabindex="-1">
+{% unless page.portfolio_home %}
+<header class="heading">
+{% if page.collection == 'projects' %}<a class="back" href="{{ '/projects/' | relative_url }}">← All projects</a>{% endif %}
+<p class="kicker">{{ page.eyebrow }}</p>
+<h1>{{ page.title | escape }}</h1>
+<p class="dek">{{ page.description | escape }}</p>
+{% if page.collection == 'projects' %}<div class="facts"><span>{{ page.status }}</span><span>{{ page.period }}</span><span>{{ page.tools }}</span></div>{% endif %}
+</header>
+{% endunless %}
+{% if page.collection == 'projects' %}
+<div class="case-grid">
+<div class="prose">{{ content }}</div>
+<aside><figure><a href="{{ page.img | relative_url }}" aria-label="Open full-size figure"><img src="{{ page.img | relative_url }}" alt="{{ page.alt | escape }}"></a><figcaption>{{ page.caption }}</figcaption></figure>
+{% if page.graphic %}<figure><a href="{{ page.graphic | relative_url }}"><img src="{{ page.graphic | relative_url }}" alt="{{ page.graphic_alt | escape }}"></a><figcaption>{{ page.graphic_caption }}</figcaption></figure>{% endif %}
+</aside>
+</div>
+{% assign ordered = site.projects | sort: 'importance' %}
+{% for p in ordered %}{% if p.url == page.url %}{% assign following = ordered[forloop.index] | default: ordered.first %}{% break %}{% endif %}{% endfor %}
+<div class="next"><a href="{{ '/projects/' | relative_url }}">All projects</a><a href="{{ following.url | relative_url }}">Next · {{ following.title }} →</a></div>
+{% else %}{{ content }}{% endif %}
+</div>
