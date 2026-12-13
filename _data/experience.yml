@@ -1,0 +1,36 @@
+- role: Graduate Research and Teaching Assistant
+  employer: Iowa State University
+  period: Jan 2026 – Present
+  place: Ames, IA
+  work: I design and fabricate microfluidic chips and electrochemical sensors in Prof. Long Que’s lab. My teaching includes laboratory instruction and mentoring in EE 2300.
+  link: /projects/contact-lens-biosensor/
+  label: Thin-film electrodes
+- role: Graduate Research Assistant
+  employer: Florida International University
+  period: Aug – Dec 2025
+  place: Miami, FL
+  work: I modeled integrated electro-photonic devices in Prof. Alex Krasnok’s group and compared silicon ring resonator spectra across simulation methods.
+  link: /projects/silicon-ring-resonator/
+  label: Silicon photonics
+- role: Assistant Professor
+  employer: Chittagong University of Engineering and Technology (CUET)
+  period: Nov 2023 – Jul 2025
+  place: Bangladesh
+  work: I taught electronics and telecommunications and mentored students in the Department of Electronics and Telecommunication Engineering.
+  link: /teaching/
+  label: Teaching
+- role: Lecturer
+  employer: Chittagong University of Engineering and Technology (CUET)
+  period: Dec 2021 – Oct 2023
+  place: Bangladesh
+  work: My undergraduate teaching at CUET included circuits, signals and communication systems.
+- role: Lecturer
+  employer: Uttara University
+  period: 2019 – 2021
+  place: Bangladesh
+  work: I taught in the Department of Electrical and Electronic Engineering, including courses on semiconductor devices.
+- role: System Engineer
+  employer: Summit Communications Limited
+  period: 2018 – 2019
+  place: Bangladesh
+  work: I worked in the Central Operation Support group in telecommunications.
