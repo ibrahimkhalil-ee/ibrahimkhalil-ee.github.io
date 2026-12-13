@@ -1,0 +1,13 @@
+{% assign ordered = site.projects | sort: 'importance' %}
+<div class="project-grid">
+{% for project in ordered limit:include.count %}
+<a class="project-card" data-category="{{ project.category }}" href="{{ project.url | relative_url }}">
+<img src="{{ project.img | relative_url }}" alt="{{ project.alt | escape }}" width="800" height="450" loading="lazy">
+<div class="card-copy">
+<div class="project-meta">{{ project.field }} <span>→</span></div>
+<h2>{{ project.short | default: project.title }}</h2>
+<p>{{ project.summary }}</p>
+</div>
+</a>
+{% endfor %}
+</div>

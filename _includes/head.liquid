@@ -1,0 +1,54 @@
+{% assign fullname = site.first_name | append: ' ' | append: site.last_name %}
+{% assign person_id = '/#person' | absolute_url %}
+{% assign canonical = page.url | replace: 'index.html', '' | absolute_url %}
+{% assign blurb = page.description | default: site.description | strip_html | strip %}
+{% capture page_title %}{% if page.url == '/' %}{{ fullname }} | Microfabrication & Computational Lithography{% else %}{{ page.title }} | {{ fullname }}{% endif %}{% endcapture %}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page_title | escape }}</title>
+<meta name="description" content="{{ blurb | escape }}">
+<meta name="author" content="{{ fullname | escape }}">
+<link rel="canonical" href="{{ canonical }}">
+{% if page.permalink == '/404.html' %}<meta name="robots" content="noindex">{% endif %}
+<meta property="og:type" content="{% if page.url == '/' %}profile{% else %}website{% endif %}">
+<meta property="og:title" content="{{ page_title | escape }}">
+<meta property="og:site_name" content="{{ fullname | escape }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:description" content="{{ blurb | escape }}">
+<meta property="og:image" content="{{ site.data.profile.photo | absolute_url }}">
+<meta property="og:image:alt" content="{{ fullname | escape }}, Iowa State University">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{ page_title | escape }}">
+<meta name="twitter:description" content="{{ blurb | escape }}">
+<meta name="twitter:image" content="{{ site.data.profile.photo | absolute_url }}">
+{% assign social = site.data.socials %}
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"{% if page.url == '/' %}ProfilePage{% elsif page.collection == 'projects' %}TechArticle{% else %}WebPage{% endif %}",
+  "name":{{ page_title | jsonify }}, "description":{{ blurb | jsonify }}, "url":{{ canonical | jsonify }},
+  "{% if page.url == '/' %}mainEntity{% else %}author{% endif %}":{
+    "@type":"Person", "@id":{{ person_id | jsonify }}, "name":{{ fullname | jsonify }},
+    "alternateName":["Ibrahim Khalil","Md Ibrahim Khalil"],
+    "url":{{ '/' | absolute_url | jsonify }}, "image":{{ site.data.profile.photo | absolute_url | jsonify }},
+    "jobTitle":{{ site.data.profile.role | jsonify }},
+    "affiliation":{"@type":"CollegeOrUniversity","name":{{ site.data.profile.institution | jsonify }}},
+    "alumniOf":[{"@type":"CollegeOrUniversity","name":"Bangladesh University of Engineering and Technology"},{"@type":"CollegeOrUniversity","name":"Chittagong University of Engineering and Technology"}],
+    "knowsAbout":["Microfabrication","Computational lithography","Thin-film deposition","Wafer metrology","Electrochemical biosensors"],
+    "sameAs":["https://github.com/{{ social.github_username }}","https://www.linkedin.com/in/{{ social.linkedin_username }}","https://scholar.google.com/citations?user={{ social.scholar_userid }}","https://orcid.org/{{ social.orcid_id }}"]
+  }
+}
+</script>
+<link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}">
+<link rel="preload" href="{{ '/assets/fonts/inter.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/fonts/serif.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<style>:root { --max-content-width: {{ site.max_width }}; }</style>
+<link rel="stylesheet" href="{{ '/assets/css/tailwind.css' | relative_url | bust_file_cache }}">
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url | bust_css_cache }}">
+<link rel="stylesheet" href="{{ '/assets/css/portfolio.css' | relative_url | bust_file_cache }}">
+<link rel="stylesheet" href="{{ '/assets/vendor/fontawesome/css/all.min.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/vendor/academicons/css/academicons.min.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/jekyll-pygments-themes-github.css' | relative_url }}" id="highlight_theme_light">
+<link rel="stylesheet" href="{{ '/assets/css/jekyll-pygments-themes-native.css' | relative_url }}" media="none" id="highlight_theme_dark">
+<script src="{{ '/assets/js/theme.js' | relative_url | bust_file_cache }}"></script>
+<script>initTheme();</script>
