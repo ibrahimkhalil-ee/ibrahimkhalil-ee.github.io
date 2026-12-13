@@ -23,3 +23,29 @@ layout: default
 <div class="next"><a href="{{ '/projects/' | relative_url }}">All projects</a><a href="{{ following.url | relative_url }}">Next · {{ following.title }} →</a></div>
 {% else %}{{ content }}{% endif %}
 </div>
+{% if page.portfolio_home or page.url == '/publications/' %}
+<script>
+  // The theme handles clicks on citation links. Supply equivalent keyboard actions and state.
+  document.getElementById('bibsearch')?.setAttribute('aria-label', 'Filter publications by author, title or year');
+  document.querySelectorAll('ol.bibliography li').forEach((item, index) => {
+    const link = item.querySelector('a.bibtex');
+    const panel = item.querySelector('div.bibtex');
+    if (!link || !panel) return;
+    const title = item.querySelector('.title')?.textContent.trim() || 'this publication';
+    panel.id = 'citation-' + index;
+    link.tabIndex = 0;
+    link.textContent = 'BibTeX';
+    link.setAttribute('aria-controls', panel.id);
+    link.setAttribute('aria-label', 'BibTeX for ' + title);
+    const syncPanel = () => link.setAttribute('aria-expanded', String(panel.classList.contains('open')));
+    syncPanel();
+    new MutationObserver(syncPanel).observe(panel, { attributes: true, attributeFilter: ['class'] });
+    link.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        link.click();
+      }
+    });
+  });
+</script>
+{% endif %}
