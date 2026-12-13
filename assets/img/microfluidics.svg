@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+<defs>
+<pattern id="grid" patternUnits="userSpaceOnUse" width="32" height="32"><path d="M0 32V0H32" stroke="currentColor" stroke-opacity=".082" fill="none"/></pattern>
+<linearGradient id="gold" x1="15%" y1="0" x2="75%" y2="100%"><stop stop-color="#af6d20"/><stop offset=".28" stop-color="#e1a14c"/><stop offset=".52" stop-color="#ffe6a0"/><stop offset=".84" stop-color="#d6993b"/><stop offset="1" stop-color="#9c6421"/></linearGradient>
+<linearGradient id="chip" x1="0%" x2="100%" y1="0%" y2="90%"><stop stop-color="#fafcfc"/><stop offset=".5" stop-color="#c2d9e3"/><stop offset="1" stop-color="#9bb5cb"/></linearGradient>
+</defs>
+<rect width="800" height="450" fill="#e4f1ef"/>
+<g fill="none" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"><path d="M72 94H140L222 225" stroke="#3667b9"/><circle cx="72" cy="94" r="23" stroke="#3667b9" fill="#fff"/><path d="M72 225H140L222 225" stroke="#73449d"/><circle cx="72" cy="225" r="23" stroke="#73449d" fill="#fff"/><path d="M72 356H140L222 225" stroke="#cf6543"/><circle cx="72" cy="356" r="23" stroke="#cf6543" fill="#fff"/><path d="M222 225H283V115a31 31 0 0 1 62 0v220a31 31 0 0 0 62 0V115a31 31 0 0 1 62 0v220a31 31 0 0 0 62 0V225H730" stroke="#167e86"/><circle cx="665" cy="225" r="62" stroke="#167e86" fill="#afded9"/></g>
+</svg>
