@@ -8,6 +8,8 @@ eyebrow: Engineering case studies
 description: From wafer-pattern prediction to fabricated microdevices, each project documents the engineering question, my contribution and the evidence so far.
 ---
 
+[Graduate coursework · Cleanroom photos, device measurements and simulations →](/coursework/)
+
 <div class="filters" role="group" aria-label="Filter projects">
 <button class="filter-button" data-filter="all" aria-pressed="true">All projects</button>
 <button class="filter-button" data-filter="Research" aria-pressed="false">Research</button>

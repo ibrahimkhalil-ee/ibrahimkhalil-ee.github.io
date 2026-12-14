@@ -22,6 +22,11 @@ description: Md. Ibrahim Khalil is an Electrical Engineering Ph.D. researcher at
 <div class="section-line"><h2>Selected projects</h2><a href="{{ '/projects/' | relative_url }}">All projects <span>→</span></a></div>
 {% include grid.liquid count=3 %}
 
+<div class="course-link">
+<div><strong>Graduate coursework at Iowa State</strong><p>From the MRC cleanroom to device testing, with a grade of 4.00/4.00 in each of four featured courses.</p></div>
+<a href="{{ '/coursework/' | relative_url }}">Explore coursework →</a>
+</div>
+
 <div class="lower">
 <section>
 <h2>At the lab</h2>

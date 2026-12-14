@@ -43,5 +43,7 @@ Potentiostat-based electrochemical measurements, optical inspection, phase-contr
 <section class="track" markdown="1">
 ## Coursework and next steps
 
-My [semiconductor fabrication coursework](/projects/semiconductor-fabrication/) covers oxidation, diffusion, ion implantation and junction-depth analysis. I would like to extend this foundation to process integration, production metrology and data-driven process optimization in a semiconductor fab.
+In the [CyMOS cleanroom lab](/projects/semiconductor-fabrication/) at Iowa State’s Microelectronics Research Center (MRC), I worked on a team fabrication run and analyzed oxide thickness maps, four-point probe readings and transistor curves. My [graduate coursework](/coursework/) also covers junction physics, ion implantation and optical waveguides.
+
+I would like to extend this foundation to process integration, production metrology and data-driven process optimization in a semiconductor fab.
 </section>

@@ -7,14 +7,17 @@ description: I designed and fabricated a three-inlet chip to mix fluid streams b
 summary: Comparing modeled transport and dye flow in a fabricated microfluidic mixer.
 eyebrow: Photolithography
 field: Photolithography
-category: Research
+category: Research Course
 importance: 4
 period: 2026 – present
 status: Ongoing research
 tools: AutoCAD · SU-8 · PDMS · COMSOL
-img: /assets/img/microfluidics.svg
-alt: Three colored inlet paths joining a serpentine route to a chamber
-caption: Conceptual flow diagram. Colors distinguish the inlets and do not represent measured concentration.
+img: /assets/img/mixer-comsol.png
+alt: Three simulated streams enter a curved channel and blend to purple before the parallel lanes.
+caption: COMSOL concentration map at 100 seconds. The colors trace the three inlet streams in the model.
+graphic: /assets/img/mixer-dye.jpg
+graphic_alt: Orange, blue and green dyes meet on the glass slide and fill a dark outlet chamber.
+graphic_caption: Dye test from my EE 5310 presentation. Leakage near the first bends obscured the flow path.
 ---
 
 ## The engineering question
@@ -29,7 +32,9 @@ I patterned an SU-8 mold by spin coating, UV exposure and development, then repl
 
 ## What I verified
 
-I checked the inlet lengths in the layout, fabricated the device and ran dye-flow experiments. I use those observations to assess how well the simulation describes the physical device. Quantitative mixing validation is ongoing.
+For my [EE 5310 presentation](/coursework/#ee5310), I studied a serpentine channel with 22 curved baffles followed by 16 narrow parallel lanes. In the 2D model, equal inlet velocities of 1 mm/s gave a **simulated outlet mixing index of 98.94%** after 100 seconds.
+
+In the [fabricated PDMS chip](/assets/img/mixer-prototype.jpg), the three dyes formed an even dark color at the outlet. A leak around the serpentine obscured the turns, so this test could only show mixing qualitatively. My next step is to check the bond and image the flow through each bend before measuring outlet uniformity.
 
 ## Process development relevance
 
