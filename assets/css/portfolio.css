@@ -178,3 +178,24 @@ footer.sticky-bottom a{color:var(--accent)}
 @media(max-width:575px){.project-grid{grid-template-columns:1fr}.card-copy{padding:18px}.intro .channels{max-width:360px}.intro .channels a{min-height:26px}}
 @media(max-width:380px){.folio .downloads a{font-size:12px;padding:10px;gap:8px}.section-line{gap:8px}.home .kicker{font-size:8px}.channels{gap:10px}.update{grid-template-columns:76px 1fr}}
 @media(prefers-reduced-motion:reduce){html *,html *:before,html *:after{transition:none!important;animation:none!important}}
+
+/* Selected graduate work and full-size lab figures */
+.course-link{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:28px 0 0;padding:21px 26px;border-radius:10px;background:var(--tint)}
+.folio .course-link p{font-size:15px;margin:3px 0 0}
+.course-link a,.course-row div>a{font-size:15px;font-weight:580}
+.course-link a{flex:none}
+.course-link+.lower{margin-top:36px}
+.course-row{display:grid;grid-template-columns:1fr 1fr;gap:6%;padding:42px 0;align-items:center;border-top:1px solid var(--line)}
+.folio .course-row h2{margin:9px 0 17px;font-size:clamp(28px,2.55vw,36px)}
+.folio .course-row p+p,.folio .course-row a+p{margin-top:16px}
+.course-row div>a{display:inline-block;margin-top:10px}
+.course-row figure{margin:0;min-width:0}
+.course-row img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.course-row figcaption{font-size:14px;color:var(--mute);line-height:1.55;margin-top:12px}
+.course-row figure a,.case-grid figure a{cursor:zoom-in;display:block}
+.folio .prose figure{margin:22px 0}
+.project-card img[src$="cymos-mask-6.jpg"],.project-card img[src$="mixer-comsol.png"]{object-fit:contain;background:#fff}
+@media(max-width:760px){
+ .course-row{display:flex;flex-direction:column;align-items:stretch;gap:22px;padding:30px 0}
+ .course-link{flex-direction:column;align-items:flex-start;padding:20px;gap:10px}
+}
