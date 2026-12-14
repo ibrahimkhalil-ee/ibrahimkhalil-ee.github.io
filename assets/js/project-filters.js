@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
       let visible = 0;
       buttons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
       cards.forEach((card) => {
-        card.hidden = filter !== "all" && card.dataset.category !== filter;
+        card.hidden = filter !== "all" && !card.dataset.category.split(/\s+/).includes(filter);
         if (!card.hidden) visible++;
       });
       count.textContent = `${visible} ${visible === 1 ? "project" : "projects"}`;
