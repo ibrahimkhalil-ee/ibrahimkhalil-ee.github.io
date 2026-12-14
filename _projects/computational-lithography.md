@@ -8,7 +8,7 @@ description: I use mask images and process conditions to predict simulated resis
 summary: How well can a model predict the printed resist pattern on an unfamiliar layout?
 eyebrow: Machine learning
 field: Machine learning
-category: Research
+category: Research Course
 importance: 1
 period: '2026'
 status: Benchmark study
@@ -46,6 +46,15 @@ These are my 512 × 512 LithoSim simulation results. On the standard via test se
 ## What I learned
 
 OPC via had the highest standard test IoU and the lowest OOD score. Before using a model to screen new layouts, I would check feature overlap and inspect errors by layout family. These benchmarks do not establish performance on physical wafers.
+
+## Dose and focus in a separate course study
+
+For my [EE 5320 final talk](/coursework/#ee5320), I trained a small model on a CPU using 60 LithoSim designs. I tested five new designs at 33 dose and focus combinations each. The mean IoU was **0.845**. The 165 cases share five layouts, so I use this experiment to study process sensitivity. The table above comes from a separate GPU benchmark.
+
+<figure>
+<a href="/assets/img/lithosim-focus.png"><img loading="lazy" src="/assets/img/lithosim-focus.png" alt="IoU heat map by dose and defocus, with lower overlap at the lowest dose."></a>
+<figcaption>My course presentation heat map. Each cell averages the five simulated test layouts at one exposure setting.</figcaption>
+</figure>
 
 ## Data and attribution
 
