@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CyMOS fabrication lab report | Md. Ibrahim Khalil</title>
+<meta name="description" content="Read my Iowa State MRC cleanroom report, from field oxidation to PMOS measurements and raw oxide data.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e8efef;color:#123348;font:16px/1.5 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:12px}nav,.controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}nav{font-size:14px;margin:12px 0 24px}a{color:#006862;text-underline-offset:3px}h1{font-size:clamp(24px,4vw,36px);line-height:1.15;margin:7px 0}p{margin:8px 0 14px}small{color:#375867}b{color:#00766f;font-size:13px;letter-spacing:1px}.controls{background:#123348;position:sticky;top:0;padding:12px;gap:8px;color:white;border-radius:6px}button,input,select{font:inherit;padding:7px;color:#123348;background:white;border:none;border-radius:4px}button,select{cursor:pointer}select{flex:1;max-width:100%}button:disabled{opacity:.55}input{width:65px}img{width:100%;display:block;height:auto;margin:10px 0}#frame{overflow:auto}#frame.large img{width:1224px}button:focus-visible,select:focus-visible{outline:3px solid orange}@media(max-width:700px){select{flex-basis:100%}.controls{font-size:14px;gap:6px;padding:8px}button{padding:7px 6px}}
+</style></head><body>
+<main>
+<nav><a href="/">Md. Ibrahim Khalil</a><a href="/projects/semiconductor-fabrication/">CMOS project</a><a href="/coursework/#ee5320">Coursework</a><a href="/wafer-spc-doe.html#p4">Explore wafer sampling →</a></nav>
+<b>IOWA STATE UNIVERSITY · EE 5320</b>
+<h1>CyMOS fabrication and device testing</h1>
+<p>Microelectronics Research Center cleanroom · Fall 2026 · Group 2</p>
+<p><a href="/assets/pdf/CMOS-Lab-Report.pdf">Open searchable PDF</a> &nbsp; · &nbsp; <a href="#page=63">Raw measurements</a> &nbsp; · &nbsp; <a href="/wafer-spc-doe.html">SPC and DOE study</a></p>
+<p><small>Public edition by Md. Ibrahim Khalil. Original page numbers are preserved. The student ID and scanned lab forms are omitted, so page 58 leads to page 62.</small></p>
+<div class="controls" id="controls">
+<select id="chapter" aria-label="Jump to section"><option value="1">1 · Cover</option><option value="2">2 · Abstract</option><option value="3">3 · Process overview</option><option value="4">4 · Standard clean</option><option value="6">6 · Field oxide</option><option value="10">10 · P-well mask</option><option value="12">12 · Etching and resist strip</option><option value="14">14 · P-well diffusion</option><option value="19">19 · PMOS patterning</option><option value="21">21 · PMOS diffusion</option><option value="22">22 · Four-point probe</option><option value="25">25 · NMOS patterning</option><option value="26">26 · Phosphorus drive</option><option value="28">28 · Gate mask</option><option value="30">30 · Gate oxide</option><option value="35">35 · Contact vias</option><option value="39">39 · Resistance</option><option value="41">41 · Metallization</option><option value="44">44 · Metal etch</option><option value="47">47 · Sintering</option><option value="48">48 · Device testing</option><option value="56">56 · Conclusions</option><option value="58">58 · References</option><option value="62">62 · Process tables</option><option value="63">63 · Raw oxide data</option><option value="64">64 · Code and data</option></select>
+<button id="prev" aria-label="Previous page">← Prev</button>
+<label><input id="num" aria-label="Original page number" type="number" min="1" max="65" value="1"> / 65</label>
+<button id="next" aria-label="Next page">Next →</button>
+<button id="zoom" aria-pressed="false">Zoom</button>
+</div>
+<div id="frame"><img id="sheet" src="/assets/cymos/1.jpg" width="1224" height="1584" alt="Lab report cover"></div>
+<p id="status" aria-live="polite"></p>
+<nav><a href="#page=1">Report cover</a><a href="/wafer-spc-doe.html#p4">Try the wafer data →</a><a href="/projects/">All projects</a></nav>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+let page=1;
+function show(scroll){
+ const n=Number(location.hash.slice(6));
+ page=Number.isInteger(n)&&n>=1&&n<=65?(n>58&&n<62?62:n):1;
+ el('num').value=page;
+ el('prev').disabled=page===1;el('next').disabled=page===65;
+ const chapter=[...el('chapter').options].filter(o=>+o.value<=page).pop();
+ el('chapter').value=chapter.value;
+ el('status').textContent='Page '+page+' · '+chapter.text.split(' · ')[1];
+ el('sheet').alt=el('status').textContent;
+ el('sheet').src='/assets/cymos/'+page+'.jpg';
+ el('frame').scrollLeft=0;
+ if(scroll)el('controls').scrollIntoView();
+}
+function go(n){location.hash='page='+n}
+el('prev').onclick=()=>go(page===62?58:page-1);
+el('next').onclick=()=>go(page===58?62:page+1);
+el('chapter').onchange=e=>go(e.target.value);
+el('num').onchange=e=>go(e.target.value);
+el('zoom').onclick=()=>el('zoom').setAttribute('aria-pressed',el('frame').classList.toggle('large'));
+window.addEventListener('hashchange',()=>show(true));
+window.addEventListener('keydown',e=>{if(e.target!==document.body)return;if(e.key==='ArrowRight')el('next').click();if(e.key==='ArrowLeft')el('prev').click()});
+show(false);
+</script></body></html>

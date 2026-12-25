@@ -20,6 +20,8 @@ graphic_alt: Field oxide thickness by furnace slot and a nine-position wafer map
 graphic_caption: I plotted the class measurements by furnace position and by location on the wafer. Each square on the right averages the same site across 11 wafers.
 ---
 
+[Read the lab report →](/cmos-lab.html) · [Explore the wafer sampling study →](/wafer-spc-doe.html)
+
 ## From mask alignment to electrical testing
 
 Our lab team processed eleven 3-inch silicon wafers through six photomask levels. We patterned the well, source and drain regions, opened contacts and defined the aluminum interconnects after electron-beam evaporation. I documented the process in a traveler and compared the thickness and electrical measurements with device models.

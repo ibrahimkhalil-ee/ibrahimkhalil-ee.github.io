@@ -13,6 +13,7 @@ description: I earned 4.00/4.00 in each of these four graduate courses. These se
 <h2>Microelectronic Fabrication Techniques</h2>
 <p>In the <strong>Microelectronics Research Center (MRC) cleanroom at Iowa State University</strong>, our team patterned silicon wafers through six mask levels. I mapped oxide thickness across 99 sites and extracted a threshold voltage of −1.34 V from a working PMOS transistor.</p>
 <a href="/projects/semiconductor-fabrication/">Follow the cleanroom run →</a>
+<p><a href="/cmos-lab.html">Read my lab report</a> · <a href="/wafer-spc-doe.html">Interactive SPC and DOE study</a></p>
 <p>For my final talk, I tested how exposure dose and focus affected a machine learning model’s predictions of printed features.</p>
 <a href="/projects/computational-lithography/#dose-and-focus-in-a-separate-course-study">See the lithography heat map →</a>
 </div>
